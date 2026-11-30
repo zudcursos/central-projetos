@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerar código de acesso</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#FBF6EE;color:#1E2340;max-width:560px;margin:0 auto;padding:24px}h1{font-family:Georgia,serif;font-weight:500;color:#15214B}input{width:100%;font-size:18px;padding:12px;border:1.5px solid #E9D3A2;border-radius:12px;text-transform:uppercase;box-sizing:border-box}button{margin-top:12px;background:#15214B;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:16px}pre{background:#fff;border:1px solid #ECE2D0;border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-all}</style></head>
+<body><h1>Gerar código de acesso</h1>
+<p>Invente um código (ex.: <b>MARIA-ANA-2027</b>), digite abaixo e copie a linha gerada para dentro de <code>codigos</code> no arquivo <code>js/config.js</code>.</p>
+<input id="c" placeholder="NOVO CÓDIGO"><input id="q" placeholder="Para quem é (ex.: Ana)" style="margin-top:10px;text-transform:none">
+<button id="g">Gerar linha</button><pre id="o">—</pre>
+<script>
+document.getElementById('g').onclick=async()=>{const c=document.getElementById('c').value.trim().toUpperCase().replace(/\s+/g,'');if(!c)return;
+const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const q=document.getElementById('q').value.trim()||'Nova pessoa';document.getElementById('o').textContent=`{ quem: "${q.replace(/"/g,'')}", hash: "${h}" },`;};
+</script></body></html>

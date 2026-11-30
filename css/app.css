@@ -1,0 +1,211 @@
+/*
+VOICE: terno, sereno, devocional — muito ar, poucas cores, detalhes finos em dourado.
+IDEA: um livrinho de orações encadernado — capa azul-marinho, páginas creme, fio dourado.
+PICTURE: a imagem de Nossa Senhora no cartão do dia e o terço desenhado como anel de contas.
+COLOUR and TYPE: creme #FBF6EE, marinho #15214B, dourado #C49A4E, rosa-chá #F6E6E4; Cormorant Garamond + Jost.
+LAYOUT: coluna única de celular, barra de abas embaixo, telas de leitura em página cheia.
+*/
+:root{
+  --bg:#FBF6EE; --paper:#FFFDF8; --ink:#1E2340; --soft:#6B6880; --navy:#15214B; --navy2:#22306A;
+  --gold:#C49A4E; --gold2:#E9D3A2; --goldbg:#F5E9CF; --rose:#F6E6E4; --rose2:#C98B91; --line:#ECE2D0;
+  --fs:17px; --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px; --shadow:0 6px 24px rgba(21,33,75,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 var(--sans);overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea,select{font:inherit;font-size:max(16px,var(--fs));color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.12;color:var(--navy)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+
+/* ---------- estrutura ---------- */
+#app{max-width:560px;margin:0 auto;min-height:100%;position:relative;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 6px}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.35em;color:var(--navy)}
+.topbar .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold2)}
+.topbar .sp{flex:1}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--navy);background:var(--paper);box-shadow:var(--shadow)}
+.iconbtn svg{width:22px;height:22px}
+.view{padding:6px 20px 24px;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.eyebrow{font-size:.68em;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.hello h1{font-size:2em;margin:2px 0 2px}
+.hello p{margin:0;color:var(--soft);font-size:.9em}
+.sec{font-family:var(--serif);font-size:1.45em;color:var(--navy);margin:26px 0 10px}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:14px 0;border:1px solid var(--line)}
+.muted{color:var(--soft)}
+.small{font-size:.82em}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:.95em}
+.btn svg{width:18px;height:18px}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-gold{background:linear-gradient(180deg,#F2DEB0,#E2C27F);color:var(--navy)}
+.btn-line{border:1.5px solid var(--navy);color:var(--navy);background:transparent}
+.btn-ghost{color:var(--navy);background:var(--goldbg)}
+.btn-block{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1}
+
+/* ---------- Hoje ---------- */
+.hero{padding:0;overflow:hidden}
+.hero .pic{position:relative;height:250px;background:#E6E6E6}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.badge{position:absolute;left:14px;top:14px;background:var(--gold);color:#fff;font-size:.68em;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;font-weight:500}
+.hero .txt{padding:18px 18px 20px}
+.hero h2{font-size:1.7em}
+.hero .verse{font-family:var(--serif);font-style:italic;color:var(--soft);font-size:1.1em;margin:6px 0 16px}
+.streak{display:flex;gap:14px;align-items:center}
+.flame{width:52px;height:52px;border-radius:50%;background:var(--goldbg);display:grid;place-items:center;flex:none}
+.flame svg{width:26px;height:26px}
+.streak b{font-family:var(--serif);font-size:1.45em;font-weight:500;color:var(--navy);display:block;line-height:1.1}
+.dots{display:flex;gap:8px;margin-top:14px;justify-content:space-between}
+.dots span{width:32px;height:32px;border-radius:50%;border:1.5px dashed var(--gold2);display:grid;place-items:center;font-size:.7em;color:var(--soft)}
+.dots span.on{background:var(--gold);border:0;color:#fff}
+.dots span.today{outline:2px solid var(--navy);outline-offset:2px}
+.mini{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+.mini .ic{width:46px;height:46px;border-radius:14px;background:var(--goldbg);display:grid;place-items:center;font-family:var(--serif);font-size:1.3em;color:var(--navy);flex:none}
+.mini .t{flex:1}
+.mini .t b{display:block;font-weight:500;color:var(--navy)}
+.mini .t span{font-size:.8em;color:var(--soft)}
+.chev{width:20px;height:20px;color:var(--soft);flex:none}
+.navycard{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border:0}
+.navycard h3{color:#fff;font-size:1.45em}
+.navycard .eyebrow{color:var(--gold2)}
+.navycard p{color:#D6DAEC;margin:6px 0 14px;font-size:.92em}
+
+/* ---------- listas ---------- */
+.list{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.list .mini{padding:14px 16px;border-bottom:1px solid var(--line)}
+.list .mini:last-child{border-bottom:0}
+
+/* ---------- progresso de novena ---------- */
+.beads{display:flex;align-items:center;gap:0;margin:14px 0 6px}
+.beads i{flex:1;height:2px;background:var(--rose2);opacity:.45}
+.beads b{width:22px;height:22px;border-radius:50%;border:2px solid var(--rose2);flex:none;display:grid;place-items:center;font-size:.62em;font-style:normal;color:var(--rose2);font-weight:500;background:var(--paper)}
+.beads b.done{background:var(--gold);border-color:var(--gold);color:#fff}
+.beads b.cur{box-shadow:0 0 0 4px rgba(201,139,145,.25)}
+
+/* ---------- tela cheia (leitura) ---------- */
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;animation:up .3s ease}
+.sheet.rose{background:#FCF1EF}
+.sheet.dark{background:linear-gradient(180deg,#1B2758,#0F173A);color:#fff}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.sheet-in{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 22px calc(120px + env(safe-area-inset-bottom))}
+.sheet-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sheet-top .ttl{flex:1;text-align:center;font-size:.7em;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.sheet.dark .iconbtn{background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+.sheet h1{font-size:2.15em;margin:6px 0 10px}
+.sheet.dark h1,.sheet.dark h2{color:#fff}
+.reading p{margin:0 0 14px}
+.verse-box{border-left:3px solid var(--gold);padding:6px 0 6px 16px;margin:14px 0 20px;font-family:var(--serif);font-style:italic;font-size:1.22em;color:var(--navy)}
+.verse-box small{display:block;font-family:var(--sans);font-style:normal;font-size:.62em;letter-spacing:.12em;color:var(--gold);margin-top:4px}
+.pray-box{background:var(--goldbg);border-radius:18px;padding:16px 18px;margin:18px 0}
+.pray-box .eyebrow{display:block;margin-bottom:6px}
+.pray-box p{margin:0;font-family:var(--serif);font-size:1.15em;color:var(--navy)}
+.prayer-text{font-family:var(--serif);font-size:1.3em;line-height:1.55;color:var(--navy)}
+.step{display:flex;gap:14px;margin:18px 0}
+.step .n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold2);display:grid;place-items:center;font-family:var(--serif);color:var(--gold);flex:none}
+.step h3{font-size:1.3em;margin-bottom:4px}
+.step p{margin:0;color:#3F4361}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:31;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.dock .in{max-width:520px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.dock.dark{background:linear-gradient(transparent,#0F173A 30%)}
+.round{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);color:#fff;flex:none}
+.round svg{width:22px;height:22px}
+
+/* ---------- terço ---------- */
+.tabs{display:flex;gap:6px;margin:4px 0 18px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1;min-width:76px;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:7px 4px;color:#D6DAEC;font-size:.8em;line-height:1.2}
+.tabs button small{display:block;font-size:.72em;opacity:.7}
+.tabs button.on{border-color:var(--gold);color:var(--gold2);background:rgba(196,154,78,.12)}
+.myst{text-align:center}
+.myst .eyebrow{color:var(--gold2)}
+.myst h2{font-style:italic;font-size:1.5em;margin:4px 0 0}
+.ring{position:relative;width:min(270px,72vw);aspect-ratio:1;margin:14px auto}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{font-family:var(--serif);font-weight:500;font-size:3.2em;line-height:1;color:#fff}
+.ring .c b small{font-size:.42em}
+.ring .c span{display:block;font-size:.8em;color:#D6DAEC}
+.tcard{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:18px;margin-top:6px}
+.tcard .eyebrow{display:block;margin-bottom:4px}
+.tcard h3{font-size:1.45em;margin-bottom:6px}
+.tcard p{margin:0;font-size:1em;line-height:1.6}
+.tcard .med{font-family:var(--serif);font-style:italic;color:var(--soft);margin-bottom:8px;font-size:1.08em}
+.switch{display:flex;align-items:center;justify-content:center;gap:10px;color:#D6DAEC;font-size:.85em;margin-top:14px}
+.switch input{width:20px;height:20px;accent-color:var(--gold)}
+
+/* ---------- intenções ---------- */
+.intent h3{font-size:1.3em}
+.intent .meta{font-size:.78em;color:var(--soft);margin:2px 0 12px}
+.intent .acts{display:flex;gap:8px;flex-wrap:wrap}
+.intent .acts .btn{min-height:42px;padding:0 16px;font-size:.85em;flex:1}
+.intent .rm{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:.8em;color:var(--soft)}
+.intent .rm button{color:var(--soft);min-height:32px}
+.grace{background:linear-gradient(180deg,#FFF8E9,#FBEFD3);border-color:var(--gold2)}
+.grace h3::before{content:"★ ";color:var(--gold)}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:.82em;color:var(--soft);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--gold2);border-radius:16px;padding:12px 14px;background:#fff}
+.field textarea{min-height:90px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--gold2);border-radius:999px;padding:8px 14px;font-size:.85em;min-height:40px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.empty{text-align:center;padding:28px 10px;color:var(--soft)}
+.empty svg{width:46px;height:46px;color:var(--gold2);margin-bottom:6px}
+
+/* ---------- calendário ---------- */
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cal-head h2{flex:1;text-align:center;font-size:1.5em;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal .wd{font-size:.7em;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;padding:4px 0}
+.cal button{aspect-ratio:1;border-radius:50%;font-size:.9em;position:relative;color:var(--ink)}
+.cal button.on{background:var(--gold);color:#fff}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--navy)}
+.cal button.fut{color:#C8C2B5}
+.cal button.feast::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--rose2)}
+.cal button.on.feast::after{background:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:2em;color:var(--navy);line-height:1}
+.stat span{font-size:.74em;color:var(--soft)}
+.legend{display:flex;gap:16px;justify-content:center;font-size:.78em;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:-1px}
+.legend i.f{background:var(--rose2)}
+
+/* ---------- barra de abas ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,253,248,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 8px;font-size:.72em;color:var(--soft);min-height:62px}
+.tabbar svg{width:23px;height:23px}
+.tabbar button.on{color:var(--navy);font-weight:500}
+.tabbar button.on::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);margin-top:1px}
+
+/* ---------- acesso ---------- */
+.gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 26px;text-align:center;background:radial-gradient(ellipse at top,#FFF8EA,var(--bg) 60%)}
+.gate .halo{width:150px;height:150px;border-radius:50%;overflow:hidden;border:3px solid var(--gold2);box-shadow:0 0 0 10px rgba(196,154,78,.12),var(--shadow);margin-bottom:22px}
+.gate .halo img{width:100%;height:100%;object-fit:cover}
+.gate h1{font-size:2.4em}
+.gate p{color:var(--soft);max-width:340px}
+.gate form{width:100%;max-width:340px;margin-top:10px}
+.gate input{width:100%;text-align:center;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--gold2);border-radius:999px;padding:14px;background:#fff}
+.err{color:#A2444C;font-size:.85em;min-height:1.4em;margin:8px 0}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:.88em;z-index:60;box-shadow:var(--shadow);max-width:90vw;text-align:center;animation:fade .25s}
+
+/* ---------- ajustes ---------- */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{border:1.5px solid var(--gold2);border-radius:14px;min-height:46px;font-family:var(--serif)}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(21,33,75,.45);z-index:70;display:grid;place-items:end center;animation:fade .2s}
+.modal .box{background:var(--paper);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom))}
+.modal h2{font-size:1.6em;margin-bottom:6px}
+.dock .in>.btn{flex:1}
