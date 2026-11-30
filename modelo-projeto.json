@@ -1,0 +1,11 @@
+{
+  "nome": "Salão de Beleza",
+  "tipo": "app",
+  "status": "teste",
+  "descricao": "Agenda de unhas e cabelo, com notificações e acesso por voz.",
+  "proximo": "Teste com dois celulares",
+  "tecnologia": "PWA + Firebase",
+  "links": {
+    "Firebase": "https://console.firebase.google.com/"
+  }
+}

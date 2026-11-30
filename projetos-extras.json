@@ -1,0 +1,31 @@
+[
+  {
+    "nome": "Planner Digital 2027",
+    "tipo": "produto",
+    "status": "andamento",
+    "descricao": "Luméa Planner — Meu Ano, Minha Melhor Versão.",
+    "proximo": "",
+    "links": {},
+    "prompts": []
+  },
+  {
+    "nome": "SOS Noiva",
+    "tipo": "produto",
+    "status": "andamento",
+    "descricao": "Kit Reta Final para noivas — Mimo e Papel.",
+    "proximo": "",
+    "links": { "Instagram": "https://www.instagram.com/mimoepapel.studio/" },
+    "prompts": []
+  },
+  {
+    "nome": "Florescer 2027",
+    "tipo": "conteudo",
+    "status": "andamento",
+    "descricao": "Conteúdo de bem-estar para mulheres 40+ e 50+.",
+    "proximo": "",
+    "links": { "Instagram": "https://www.instagram.com/40e50maisfeliz/" },
+    "prompts": [
+      { "titulo": "Exemplo — apague e cole o seu", "texto": "Cole aqui um prompt curto. Prompts longos ficam melhor como arquivo .md numa pasta prompts/." }
+    ]
+  }
+]
